@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="it">
+<meta charset="utf-8">
+<title>Verifica dei calcolatori GHG</title>
+<output id="esito" data-stato="attesa">Test in corso</output>
+<script>
+  const esito = document.getElementById("esito");
+
+  function carica(percorso) {
+    return new Promise((resolve) => {
+      const iframe = document.createElement("iframe");
+      iframe.addEventListener("load", () => resolve(iframe.contentDocument), { once: true });
+      iframe.src = percorso;
+      document.body.append(iframe);
+    });
+  }
+
+  function imposta(doc, id, valore) {
+    const campo = doc.getElementById(id);
+    campo.value = valore;
+    campo.dispatchEvent(new doc.defaultView.Event("input", { bubbles: true }));
+  }
+
+  function verifica(doc, id, atteso) {
+    const elemento = doc.getElementById(id);
+    const testo = elemento.value ?? elemento.textContent;
+    const valore = Number(testo.trim().split(/\s+/)[0].replaceAll(".", "").replace(",", "."));
+    if (valore !== atteso) {
+      throw new Error(id + ": atteso " + atteso + ", ottenuto " + testo);
+    }
+  }
+
+  async function esegui() {
+    const simulatore = await carica("../index.html");
+    verifica(simulatore, "nettoOut", 2400000);
+    imposta(simulatore, "portata", 301);
+    verifica(simulatore, "nettoOut", 301 * 8000);
+    verifica(simulatore, "lordoOut", Math.round(301 * 8000 / 0.75));
+
+    const puntuali = await carica("../ghg-puntuali/index.html");
+    verifica(puntuali, "energyMj", 4160000);
+    imposta(puntuali, "quantityT", 2000);
+    verifica(puntuali, "energyMj", 2000 * 4.160 * 1000);
+    verifica(puntuali, "methaneM3", 2000 * 116.14);
+    esito.dataset.stato = "pass";
+    esito.textContent = "Ricalcoli del simulatore e di GHG puntuali verificati.";
+  }
+
+  esegui().catch((errore) => {
+    esito.dataset.stato = "fail";
+    esito.textContent = errore.message;
+  });
+</script>
+</html>
