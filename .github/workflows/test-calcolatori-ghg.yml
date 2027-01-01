@@ -1,0 +1,33 @@
+name: Test dei calcolatori GHG
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main, 'verifiche/**']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verifica-calcolatori:
+    name: Verifica calcolatori GHG
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Controlla la sintassi JavaScript
+        run: node --check ghg-puntuali/app.js
+      - name: Prova il ricalcolo nel browser
+        run: |
+          python3 -m http.server 8765 --bind 127.0.0.1 &
+          server_pid=$!
+          trap 'kill "$server_pid"' EXIT
+          url=http://127.0.0.1:8765/tests/calcolatori-ghg.html
+          curl --retry 5 --retry-connrefused --silent --show-error --fail "$url" >/dev/null
+          google-chrome --headless --no-sandbox --disable-gpu \
+            --virtual-time-budget=10000 --dump-dom "$url" > "$RUNNER_TEMP/esito-ghg.html"
+          grep -F '<output id="esito" ' "$RUNNER_TEMP/esito-ghg.html"
+          grep -Fq 'id="esito" data-stato="pass"' "$RUNNER_TEMP/esito-ghg.html"
