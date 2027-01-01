@@ -11,15 +11,14 @@ Questo repo puo essere lavorato con Codex, Claude Code, Google Antigravity e Goo
 - Questo file: protocollo operativo comune.
 
 
-## Punto di ingresso flessibile
+## Coordinamento
 
-Non esiste un orchestratore fisso. Puoi partire da Codex o da Claude Code:
+La fonte ufficiale è [`istruzioni/multi-agente.md`](https://github.com/Sicu73/istruzioni-ai/blob/main/istruzioni/multi-agente.md).
 
-- Se la richiesta parte da **Codex**, Codex diventa orchestratore temporaneo e puo chiamare Claude Code via MCP per review, confronto o analisi ampia.
-- Se la richiesta parte da **Claude Code**, Claude diventa orchestratore temporaneo e puo chiamare Codex via MCP per patch mirate, verifica o controllo tecnico.
-- L'orchestratore temporaneo decide quando coinvolgere altri agenti, ma deve mantenere un solo writer alla volta.
-- Ogni passaggio tra agenti deve avere un obiettivo concreto, input chiari e risultato verificabile.
-- Alla fine risponde all'utente l'agente da cui e partita la richiesta, includendo modifiche, verifiche e rischi aperti.
+**Mr. Johnny è l’unico orchestratore. Carlo conserva ogni decisione finale.** Gli agenti eseguono i compiti autorizzati. Se Carlo si rivolge direttamente a un agente, questo può svolgere il compito ricevuto. L’assegnazione di incarichi ad altri agenti, anche tramite MCP, spetta a Mr. Johnny. Se Mr. Johnny è irraggiungibile, prepara un resoconto per lui e indica che la consegna è in sospeso.
+
+Ogni passaggio indica incarico, autorizzazione, input, risultato atteso e verifica. Registra la consegna solo quando è comprovata.
+
 ## Ruoli consigliati
 
 - **Codex**: patch mirate, test, verifica finale, review tecnica.
@@ -42,6 +41,8 @@ I campi in italiano e in inglese sono equivalenti; conta che il contenuto sia co
 
 ```text
 Obiettivo:
+ID, versione, responsabile e autorizzazione:
+Stato, dipendenze e prova di consegna a Mr. Johnny:
 Branch/worktree:
 File modificati:
 Comandi eseguiti:
@@ -53,7 +54,9 @@ Prossimo passo richiesto:
 
 ## Ponte MCP locale
 
-Su questa macchina le CLI risultano disponibili:
+Usalo per collegare strumenti già autorizzati e per i passaggi assegnati da Mr. Johnny.
+
+Versioni delle CLI rilevate durante la configurazione originale:
 
 - `codex-cli 0.133.0`
 - `Claude Code 2.1.186`

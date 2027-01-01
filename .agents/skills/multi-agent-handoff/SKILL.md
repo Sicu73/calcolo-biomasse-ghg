@@ -1,43 +1,9 @@
 ---
 name: multi-agent-handoff
-description: Coordinate scoped handoffs between Codex, Claude Code, Google Antigravity, Google AI Studio, or another coding agent in a shared repository.
+description: Documenta un passaggio autorizzato tra agenti sul calcolatore GHG. Usala quando si passa o si riprende un compito, per una revisione assegnata da Mr. Johnny o quando Carlo chiede un handoff.
 ---
-# Multi Agent Handoff
+# Passaggio di lavoro tra agenti
 
-Use this skill when Codex, Google Antigravity, Google AI Studio, Claude Code or another coding agent is involved in the same repository task, especially when work is being reviewed, handed off, resumed, or coordinated through MCP.
+Applica le indicazioni di [AGENTS.md](../../../AGENTS.md) e le regole e il formato di handoff in [AI_WORKFLOW.md](../../../AI_WORKFLOW.md). La [skill ufficiale](https://github.com/Sicu73/istruzioni-ai/blob/main/skills/multi-agent-handoff/SKILL.md) è in `Sicu73/istruzioni-ai`.
 
-
-## Entry Point Rule
-
-There is no fixed lead agent. The agent that receives the user request becomes the temporary orchestrator for that task. It may call the other agent through MCP for a scoped review, implementation, comparison, or verification step, then returns the consolidated result to the user.
-## Procedure
-
-1. Read `AGENTS.md` and `AI_WORKFLOW.md` before making changes.
-2. Identify the active role: writer, reviewer, explorer, or verifier.
-3. Confirm that only one agent is writing to the active branch or file set.
-4. Before edits, inspect current git status and relevant files.
-5. Keep changes scoped to the current task and avoid unrelated refactors.
-6. Run the verification commands listed in `AGENTS.md` when the changed surface makes them relevant.
-7. End with a handoff note if another agent or session should continue.
-
-## Handoff Format
-
-English and Italian handoff labels are equivalent; keep the content complete even if the field labels differ.
-
-```text
-Objective:
-Branch/worktree:
-Files changed:
-Commands run:
-Verification:
-Decisions:
-Open risks:
-Requested next step:
-```
-
-## Constraints
-
-- Do not create automatic Codex -> Claude -> Codex loops.
-- Do not expose secrets through MCP, prompts, commits, logs, or skill files.
-- Do not force-push `main`.
-- Do not let multiple agents write the same files at the same time.
+Mr. Johnny è l’unico orchestratore e Carlo conserva ogni decisione finale. Esegui il compito autorizzato, verifica che ci sia un solo responsabile della scrittura sul ramo attivo e registra l’esito e le prove nel formato del progetto. Se Mr. Johnny è irraggiungibile, prepara il resoconto e indica che la consegna è in sospeso.

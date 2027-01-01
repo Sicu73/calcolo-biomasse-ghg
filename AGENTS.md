@@ -1,11 +1,8 @@
 # calcolo-biomasse-ghg — repository condiviso
 
-Questo repo è sviluppato **in parallelo da due agenti**: Codex e Claude Code.
-Entrambi pubblicano sullo stesso ramo `main`. Per non sovrascrivervi a vicenda,
-seguite SEMPRE il protocollo qui sotto.
+Le regole generali e la revisione corrente del protocollo **MAO-CTCP** sono nel repository privato `Sicu73/istruzioni-ai`. Consulta [`istruzioni/globali.md`](https://github.com/Sicu73/istruzioni-ai/blob/main/istruzioni/globali.md) e la [skill ufficiale](https://github.com/Sicu73/istruzioni-ai/blob/main/skills/mao-ctcp/SKILL.md) prima di iniziare. Se la fonte non è accessibile, usa l’ultima copia verificata e segnala il limite quando incide sul lavoro.
 
-Le regole generali di Carlo, il protocollo CTCP-6.2.0 (skill `mao-ctcp`) e le skill condivise stanno nel repo privato `Sicu73/istruzioni-ai`, fonte unica per Claude e Codex.
-Se è disponibile in questa sessione, leggi il suo `istruzioni/globali.md` prima di iniziare. Le regole di questo file valgono in aggiunta, per questo progetto.
+**Mr. Johnny è l’unico orchestratore. Carlo conserva ogni decisione finale.** Le regole qui sotto e in [`AI_WORKFLOW.md`](AI_WORKFLOW.md) descrivono il lavoro su questo progetto.
 
 ## Protocollo Git (obbligatorio)
 
@@ -46,6 +43,6 @@ Questo repo puo essere lavorato anche con Google Antigravity e Google AI Studio/
 - Un solo agente alla volta deve avere responsabilita di scrittura sul ramo attivo.
 - Se piu agenti lavorano in parallelo, usare branch o worktree separati.
 - Prima di passare lavoro a un altro agente, lasciare un handoff con obiettivo, file toccati, comandi eseguiti, verifiche, rischi aperti e prossimo passo.
-- Puoi partire da Codex o da Claude Code: chi riceve la richiesta diventa orchestratore temporaneo e coinvolge gli altri agenti solo per compiti mirati. Evitare loop automatici Codex -> Claude -> Codex.
+- Codex, Claude Code e gli altri agenti svolgono i compiti autorizzati. L’assegnazione di incarichi ad altri agenti spetta a Mr. Johnny. Evitare loop automatici tra agenti.
 - Antigravity e Google AI Studio seguono `AGENTS.md` e le skill in `.agents/skills/`; Claude Code segue `CLAUDE.md` e `.claude/skills/`.
 - Non inserire segreti, token o credenziali in prompt, commit, skill o file MCP versionati.
