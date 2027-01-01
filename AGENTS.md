@@ -26,7 +26,8 @@ Le regole generali e la revisione corrente del protocollo **MAO-CTCP** sono nel 
 ## Fatti del progetto
 
 - Sito **statico** servito da **GitHub Pages dal ramo `main`**: ogni push su
-  `main` aggiorna il sito live. Nessuna build, nessuna CI.
+  `main` aggiorna il sito live. Nessuna build. I test automatici controllano
+  i ricalcoli dei due strumenti GHG.
 - App in `ghg-puntuali/` (`index.html`, `app.js`, `styles.css`,
   `data/uni11567-derived.js`); la root `index.html` è il simulatore economico.
 - Il file dati `ghg-puntuali/data/uni11567-derived.js` è grande (~443 KB):
